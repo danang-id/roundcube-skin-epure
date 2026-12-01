@@ -1,0 +1,79 @@
+// Épuré: neutral zinc palette + one accent.
+// @accent is a SENTINEL. scripts/build.mjs rewrites every colour derived from it
+// (the accent itself and darken/lighten/tint/shade/fade of it) into CSS that reads
+// var(--epure-accent), so the accent can be changed per installation without a rebuild.
+@accent: #2563eb;
+
+@color-main:                @accent;
+@color-main-dark:           darken(@accent, 35%);
+@color-black:               #18181b;
+@color-font:                #27272a;
+@color-link:                @accent;
+@color-border:              #e4e4e7;
+@color-error:               #dc2626;
+@color-success:             #16a34a;
+@color-black-shade-text:    #63636e;
+@color-black-shade-border:  #e4e4e7;
+@color-black-shade-bg:      #f4f4f5;
+
+@color-layout-border:               #eeeef0;
+@color-layout-sidebar-background:   #ffffff;
+@color-layout-list-background:      #ffffff;
+@color-layout-content-background:   #ffffff;
+@color-layout-header-background:    #ffffff;
+@color-layout-footer-background:    #ffffff;
+@color-searchbar-background:        #f4f4f5;
+
+// icon rail (transparent on the page background)
+@color-taskmenu-background:                 transparent;
+@color-taskmenu-button:                     #3f3f46;
+@color-taskmenu-button-selected:            darken(@accent, 20%);
+@color-taskmenu-button-action:              #ffffff;
+@color-taskmenu-button-selected-background: tint(@accent, 90%);
+@color-taskmenu-button-hover:               #18181b;
+@color-taskmenu-button-selected-hover:      darken(@accent, 20%);
+@color-taskmenu-button-action-hover:        #ffffff;
+@color-taskmenu-button-background-hover:    #ececef;
+@color-taskmenu-button-action-background-hover: darken(@accent, 8%);
+
+@color-toolbar-button:                  #3f3f46;
+@color-toolbar-button-background-hover: #f4f4f5;
+
+@color-list-selected:               #18181b;
+@color-list-selected-background:    tint(@accent, 90%);
+@color-list-focus-indicator:        lighten(@accent, 20%);
+@color-list-badge:                  #ffffff;
+@color-list-badge-background:       @accent;
+@color-list-unread-status:          @accent;
+@color-list-border:                 #f1f1f3;
+
+@color-btn-primary-background:      @accent;
+@color-btn-secondary-background:    #63636e;
+@color-input-border:                #d4d4d8;
+@color-input-border-focus:          @accent;
+@color-input-border-focus-shadow:   fadeout(@accent, 80%);
+@color-menu-hover-background:       @accent;
+
+// dark mode (html.dark-mode): neutral zinc-black
+@color-dark-main:                   lighten(@accent, 22%);
+@color-dark-background:             #141416;
+@color-dark-font:                   #e4e4e7;
+@color-dark-border:                 #26262b;
+@color-dark-hint:                   #a1a1aa;
+@color-dark-list-selected:          #ffffff;
+@color-dark-list-selected-background: shade(@accent, 60%);
+@color-dark-list-badge:             #ffffff;
+@color-dark-list-badge-background:  @accent;
+@color-dark-list-border:            #1f1f23;
+@color-dark-input-border:           #33333a;
+@color-dark-input-border-focus:     lighten(@accent, 22%);
+@color-dark-input-background-focus: #101012;
+@color-dark-input-addon-background: #1c1c20;
+@color-dark-btn:                    #ffffff;
+@color-dark-btn-primary-background: @accent;
+@color-dark-btn-secondary-background: #2c2c32;
+@color-dark-popover-background:     #18181b;
+@color-dark-popover-border:         #2c2c32;
+@color-dark-scrollbar-thumb:        #33333a;
+@color-dark-scrollbar-track:        #101012;
+@color-dark-checkbox-checked:       @accent;

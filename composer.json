@@ -1,0 +1,12 @@
+{
+	"name": "danang-id/epure",
+	"description": "Épuré: a clean, neutral skin for Roundcube Webmail with a configurable accent colour, light and dark mode. Extends Elastic.",
+	"type": "roundcube-skin",
+	"keywords": ["roundcube", "skin", "theme", "webmail", "elastic", "dark-mode"],
+	"homepage": "https://github.com/danang-id/roundcube-skin-epure",
+	"license": "CC-BY-SA-3.0",
+	"require": {
+		"php": ">=8.1",
+		"roundcube/plugin-installer": "~0.3.5"
+	}
+}
