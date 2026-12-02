@@ -1,0 +1,17 @@
+<div class="usercard">
+	<a class="account" href="#account" data-popup="account-menu" title="<roundcube:label name='menu' />">
+		<span class="avatar js-avatar" aria-hidden="true"></span>
+		<span class="who"><b><roundcube:object name="username" /></b></span>
+	</a>
+	<roundcube:button command="settings" label="settings" type="link" class="iconbtn settings" title="settings" innerClass="inner" classSel="iconbtn settings selected" />
+</div>
+
+<div id="account-menu" class="popupmenu" data-align="right bottom">
+	<ul class="menu listing" role="menu">
+		<roundcube:if condition="config:dark_mode_support" />
+		<li role="menuitem"><a href="#theme" class="theme i-moon js-theme" role="button" tabindex="0"><span class="inner"><roundcube:label name="darkmode" /></span></a></li>
+		<roundcube:endif />
+		<roundcube:button name="about" label="about" type="link-menuitem" class="about active" innerClass="inner" onclick="return EPURE.about(this)" />
+		<roundcube:button command="logout" label="logout" type="link-menuitem" class="logout active" innerClass="inner" />
+	</ul>
+</div>

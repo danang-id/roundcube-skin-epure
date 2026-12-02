@@ -1,0 +1,143 @@
+<roundcube:include file="includes/shell-top.html" />
+
+<h1 class="voice"><roundcube:label name="addressbook" /></h1>
+
+<div id="app" class="view-list">
+	<nav id="sidebar" role="navigation" aria-labelledby="directorylist-header">
+		<div class="brand">
+			<span class="brand-mark" aria-hidden="true">é</span>
+			<span class="brand-name"><roundcube:object name="productname" /></span>
+		</div>
+		<roundcube:button command="add" type="link" class="cta create" label="create" title="newcontact" innerclass="inner" />
+		<roundcube:include file="includes/tasks.html" />
+		<div class="side-title">
+			<h2 id="directorylist-header"><roundcube:label name="groups" /></h2>
+			<roundcube:button name="groupoptions" type="link" title="arialabelabookgroupoptions" label="actions" class="iconbtn i-more" innerclass="inner" data-popup="groupoptions-menu" />
+		</div>
+		<div id="folderlist-content" class="scroller">
+			<roundcube:object name="directorylist" id="directorylist" class="treelist listing iconized" />
+			<h3 class="voice"><roundcube:label name="savedsearches" /></h3>
+			<roundcube:object name="savedsearchlist" id="savedsearchlist" class="treelist listing iconized" />
+		</div>
+		<roundcube:include file="includes/account.html" />
+	</nav>
+
+	<section id="list-pane" class="card" aria-labelledby="aria-label-contactslist">
+		<div id="messagelist-header" class="list-head">
+			<div class="list-title-row">
+				<a class="iconbtn i-menu js-open-sidebar" href="#sidebar"><span class="inner"><roundcube:label name="groups" /></span></a>
+				<roundcube:object name="addresslisttitle" label="contacts" tag="h1" id="list-title" />
+				<span class="count"></span>
+				<a class="iconbtn i-search js-search-toggle" href="#search"><span class="inner"><roundcube:label name="search" /></span></a>
+				<a class="iconbtn i-more" href="#list-menu" data-popup="listselect-menu" title="<roundcube:label name='select' />"><span class="inner"><roundcube:label name="select" /></span></a>
+			</div>
+			<div class="searchbox" id="searchbox">
+				<roundcube:object name="searchform" id="mailsearchform" label="contactsearchform" buttontitle="findcontacts" />
+				<a class="iconbtn i-x search-reset" href="#reset" onclick="return rcmail.command('reset-search', '', this, event)"><span class="inner"><roundcube:label name="resetsearch" /></span></a>
+				<a class="iconbtn i-sliders search-opts" href="#search-options" data-popup="searchmenu" title="<roundcube:label name='searchmod' />"><span class="inner"><roundcube:label name="searchmod" /></span></a>
+			</div>
+		</div>
+		<div id="messagelist-content" class="scroller">
+			<h2 id="aria-label-contactslist" class="voice"><roundcube:label name="contacts" /></h2>
+			<roundcube:object name="addresslist" id="contacts-table" class="listing iconized contactlist" noheader="true" role="listbox" data-list="contact_list" data-label-msg="listempty" data-label-ext="listusebutton" data-create-command="add" />
+		</div>
+		<roundcube:include file="includes/list-nav.html" />
+	</section>
+
+	<section id="preview-pane" class="card" role="main">
+		<h2 id="aria-label-toolbar" class="voice"><roundcube:label name="arialabeltoolbar" /></h2>
+		<div class="pane-head" role="toolbar" aria-labelledby="aria-label-toolbar">
+			<a class="iconbtn i-back js-close-preview" href="#back"><span class="inner"><roundcube:label name="back" /></span></a>
+			<div id="addressbooktoolbar" class="tb">
+				<roundcube:button command="add" type="link" class="create labeled disabled" classAct="create labeled" label="create" title="newcontact" innerclass="inner" />
+				<span class="spacer"></span>
+				<roundcube:button command="print" type="link" class="print disabled" classAct="print" label="print" title="printcontact" innerclass="inner" />
+				<roundcube:button command="delete" type="link" class="delete disabled" classAct="delete" label="delete" title="deletecontact" innerClass="inner" />
+				<roundcube:button command="advanced-search" type="link" class="search disabled" classAct="search" label="search" title="advsearch" innerclass="inner" />
+				<roundcube:container name="toolbar" id="addressbooktoolbar" />
+				<roundcube:button command="import" type="link" class="import disabled" classAct="import" label="import" title="importcontacts" innerclass="inner" />
+				<roundcube:button command="export" type="link" class="export disabled" classAct="export" label="export" title="exportvcards" innerclass="inner" data-popup="export-menu" />
+				<roundcube:button name="contactmenulink" id="contactmenulink" type="link" class="more" label="more" title="moreactions" data-popup="contact-menu" innerclass="inner" />
+			</div>
+		</div>
+		<h2 id="aria-label-contact-frame" class="voice"><roundcube:label name="contactproperties" /></h2>
+		<div class="iframe-wrapper">
+			<roundcube:object name="contentframe" id="contact-frame" src="env:blankpage" title="contactproperties" aria-labelledby="aria-label-contact-frame" />
+		</div>
+	</section>
+
+	<roundcube:button command="add" type="link" class="fab create" label="create" title="newcontact" innerclass="inner" />
+	<roundcube:include file="includes/bottom-nav.html" />
+	<div id="scrim" class="js-close-sidebar"></div>
+</div>
+
+<div id="searchmenu" class="popupmenu propform" data-align="right" aria-labelledby="aria-label-search-menu">
+	<h3 id="aria-label-search-menu" class="voice"><roundcube:label name="searchmod" /></h3>
+	<ul class="proplist">
+		<li><label><input type="checkbox" name="s_mods[]" value="name" /><roundcube:label name="name" /></label></li>
+		<li><label><input type="checkbox" name="s_mods[]" value="firstname" /><roundcube:label name="firstname" /></label></li>
+		<li><label><input type="checkbox" name="s_mods[]" value="surname" /><roundcube:label name="surname" /></label></li>
+		<li><label><input type="checkbox" name="s_mods[]" value="email" /><roundcube:label name="email" /></label></li>
+		<li><label><input type="checkbox" name="s_mods[]" value="*" /><roundcube:label name="allfields" /></label></li>
+	</ul>
+	<div class="form-group">
+		<label for="s_scope"><roundcube:label name="searchscope" /></label>
+		<select name="s_scope" id="s_scope">
+			<option value="base"><roundcube:label name="currentaddressbook" /></option>
+			<option value="all"><roundcube:label name="alladdressbooks" /></option>
+		</select>
+	</div>
+	<button type="button" class="btn btn-primary" onclick="return rcmail.command('search')"><roundcube:label name="search" /></button>
+</div>
+
+<div id="export-menu" class="popupmenu" data-align="right">
+	<ul class="menu listing" role="menu">
+		<roundcube:button type="link-menuitem" command="export" label="exportall" prop="sub" class="export all disabled" classAct="export all active" />
+		<roundcube:button type="link-menuitem" command="export-selected" label="exportsel" prop="sub" class="export select disabled" classAct="export select active" />
+	</ul>
+</div>
+
+<div id="groupoptions-menu" class="popupmenu">
+	<ul class="menu listing" role="menu">
+		<roundcube:button type="link-menuitem" command="group-create" title="newgroup" label="addgroup" class="create disabled" classAct="create active" />
+		<roundcube:button type="link-menuitem" command="group-rename" label="grouprename" class="edit disabled" classAct="edit active" />
+		<roundcube:button type="link-menuitem" command="group-delete" label="groupdelete" class="delete disabled" classAct="delete active" />
+		<roundcube:button type="link-menuitem" command="search-create" label="searchsave" class="search disabled" classAct="search active" />
+		<roundcube:button type="link-menuitem" command="search-delete" label="searchdelete" class="delete disabled" classAct="delete active" />
+		<roundcube:container name="groupoptions" id="groupoptionsmenu" />
+	</ul>
+</div>
+
+<div id="listselect-menu" class="popupmenu" data-align="right">
+	<ul class="menu listing" role="menu">
+		<roundcube:button command="select-all" type="link-menuitem" prop="page" label="currpage" class="select page disabled" classAct="select page active" />
+		<roundcube:button command="select-all" type="link-menuitem" prop="invert" label="invert" class="select invert disabled" classAct="select invert active" />
+		<roundcube:button command="select-none" type="link-menuitem" label="none" class="select none disabled" classAct="select none active" />
+	</ul>
+</div>
+
+<div id="dragcontact-menu" class="popupmenu">
+	<ul class="menu listing" role="menu">
+		<roundcube:button type="link-menuitem" command="move" onclick="return rcmail.drag_menu_action('move')" label="move" class="move disabled" classAct="move active" />
+		<roundcube:button type="link-menuitem" command="copy" onclick="return rcmail.drag_menu_action('copy')" label="copy" class="copy disabled" classAct="copy active" />
+	</ul>
+</div>
+
+<div id="contact-menu" class="popupmenu" data-align="right">
+	<ul class="menu listing" role="menu">
+		<roundcube:if condition="env:qrcode" />
+		<roundcube:button type="link-menuitem" command="qrcode" label="qrcode" class="qrcode disabled" classAct="qrcode active" />
+		<roundcube:endif />
+		<roundcube:button type="link-menuitem" command="group-assign-selected" label="groupassign" class="folder disabled" classAct="folder active" innerclass="folder-selector-link" aria-haspopup="true" />
+		<roundcube:button type="link-menuitem" command="group-remove-selected" label="groupremove" class="x disabled" classAct="x active" />
+		<roundcube:if condition="env:contact_move_enabled" />
+		<roundcube:button type="link-menuitem" command="move" label="moveto" class="move disabled" classAct="move active" innerclass="folder-selector-link" aria-haspopup="true" />
+		<roundcube:endif />
+		<roundcube:if condition="env:contact_copy_enabled" />
+		<roundcube:button type="link-menuitem" command="copy" label="copyto" class="copy disabled" classAct="copy active" innerclass="folder-selector-link" aria-haspopup="true" />
+		<roundcube:endif />
+		<roundcube:container name="contactmenu" id="contact-menu" />
+	</ul>
+</div>
+
+<roundcube:include file="includes/shell-bottom.html" />

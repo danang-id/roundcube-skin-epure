@@ -1,0 +1,153 @@
+<roundcube:include file="includes/shell-top.html" />
+<roundcube:add_label name="recipientsadded" />
+<roundcube:add_label name="nocontactselected" />
+<roundcube:add_label name="recipient" />
+<roundcube:add_label name="insert" />
+<roundcube:add_label name="insertcontact" />
+
+<h1 class="voice"><roundcube:label name="compose" /></h1>
+
+<div id="app" class="view-compose">
+	<roundcube:if condition="!env:extwin" />
+		<roundcube:include file="includes/sidebar-basic.html" />
+	<roundcube:endif />
+
+	<main id="compose-pane" class="card" role="main">
+		<h2 id="aria-label-toolbar" class="voice"><roundcube:label name="arialabeltoolbar" /></h2>
+		<div class="pane-head" role="toolbar" aria-labelledby="aria-label-toolbar">
+			<a class="iconbtn i-back js-back" href="#back" onclick="return rcmail.command('list')"><span class="inner"><roundcube:label name="back" /></span></a>
+			<h2 class="pane-title"><roundcube:label name="compose" /></h2>
+			<div id="composestatusbar"></div>
+			<div id="messagetoolbar" class="tb" role="toolbar">
+				<span class="spacer"></span>
+				<roundcube:button command="savedraft" type="link" class="save draft disabled" classAct="save draft" label="save" title="savemessage" tabindex="2" innerclass="inner" />
+				<roundcube:button name="addattachment" type="link" class="attach" label="attach" title="addattachment"
+					onclick="if (!$(this).is('.disabled')) rcmail.upload_input('uploadform')" aria-haspopup="true" tabindex="2" innerclass="inner" />
+				<roundcube:button command="insert-sig" type="link" class="signature disabled" classAct="signature" label="signature" title="insertsignature" tabindex="2" innerclass="inner" />
+				<a href="#responses" class="responses" title="<roundcube:label name='insertresponse' />" tabindex="2" data-popup="responses-menu"><span class="inner"><roundcube:label name="responses" /></span></a>
+				<roundcube:if condition="!empty(env:spell_langs)" />
+					<roundcube:button command="spellcheck" type="link" class="spellcheck disabled" classAct="spellcheck" classSel="spellcheck pressed" label="spellcheck" title="checkspelling" tabindex="2" innerclass="inner" />
+				<roundcube:endif />
+				<roundcube:container name="toolbar" id="compose-toolbar" />
+				<a href="#options" class="options" title="<roundcube:label name='optionsandattachments' />" tabindex="2" data-popup="compose-options-menu"><span class="inner"><roundcube:label name="optionsandattachments" /></span></a>
+				<roundcube:button command="send" type="link" class="btn btn-primary send" label="send" title="sendmessage" tabindex="1" innerclass="inner" />
+			</div>
+		</div>
+
+		<div id="compose-content" class="scroller">
+			<roundcube:object name="composeFormHead" role="main" class="formcontent" />
+			<roundcube:object name="composeObjects" id="compose-objects" />
+			<div id="compose-headers" role="region" aria-labelledby="aria-label-composeheaders">
+				<h2 id="aria-label-composeheaders" class="voice"><roundcube:label name="arialabelmessageheaders" /></h2>
+				<div class="compose-headers">
+					<div id="compose_from" class="crow">
+						<label for="_from"><roundcube:label name="from" /></label>
+						<div class="field"><roundcube:object name="composeHeaders" part="from" id="_from" form="form" tabindex="1" /></div>
+					</div>
+					<div id="compose_to" class="crow">
+						<label for="_to"><roundcube:label name="to" /></label>
+						<div class="field">
+							<roundcube:object name="composeHeaders" part="to" id="_to" form="form" tabindex="1" aria-required="true" />
+							<span class="more-headers">
+								<a href="#cc" data-show="compose_cc">Cc</a>
+								<a href="#bcc" data-show="compose_bcc">Bcc</a>
+								<a href="#more" data-popup="headers-menu"><roundcube:label name="addheader" /></a>
+							</span>
+						</div>
+					</div>
+					<div id="compose_cc" class="crow hidden">
+						<label for="_cc"><roundcube:label name="cc" /></label>
+						<div class="field"><roundcube:object name="composeHeaders" part="cc" id="_cc" form="form" tabindex="1" /><a class="field-x i-x" href="#delete" data-reset="_cc" title="<roundcube:label name='delete' />"></a></div>
+					</div>
+					<div id="compose_bcc" class="crow hidden">
+						<label for="_bcc"><roundcube:label name="bcc" /></label>
+						<div class="field"><roundcube:object name="composeHeaders" part="bcc" id="_bcc" form="form" tabindex="1" /><a class="field-x i-x" href="#delete" data-reset="_bcc" title="<roundcube:label name='delete' />"></a></div>
+					</div>
+					<div id="compose_replyto" class="crow hidden">
+						<label for="_replyto"><roundcube:label name="replyto" /></label>
+						<div class="field"><roundcube:object name="composeHeaders" part="replyto" id="_replyto" form="form" tabindex="1" /><a class="field-x i-x" href="#delete" data-reset="_replyto" title="<roundcube:label name='delete' />"></a></div>
+					</div>
+					<div id="compose_followupto" class="crow hidden">
+						<label for="_followupto"><roundcube:label name="followupto" /></label>
+						<div class="field"><roundcube:object name="composeHeaders" part="followupto" id="_followupto" form="form" tabindex="1" /><a class="field-x i-x" href="#delete" data-reset="_followupto" title="<roundcube:label name='delete' />"></a></div>
+					</div>
+					<div id="compose_subject" class="crow">
+						<label for="compose-subject"><roundcube:label name="subject" /></label>
+						<div class="field"><roundcube:object name="composeSubject" id="compose-subject" form="form" tabindex="1" /></div>
+					</div>
+				</div>
+			</div>
+
+			<div id="composebodycontainer">
+				<label for="composebody" class="voice"><roundcube:label name="arialabelmessagebody" /></label>
+				<roundcube:object name="composeBody" id="composebody" form="form" cols="70" rows="20" tabindex="1" />
+				<roundcube:if condition="!in_array('htmleditor', (array)config:dont_override)" />
+				<div class="editor-switch"><roundcube:object name="editorSelector" id="editor-selector" editorid="composebody" noform="true" /></div>
+				<roundcube:endif />
+			</div>
+			</form>
+
+			<div id="compose-attachments" class="file-upload" role="region" aria-labelledby="aria-label-compose-attachments">
+				<h2 id="aria-label-compose-attachments" class="voice"><roundcube:label name="attachments" /></h2>
+				<roundcube:object name="composeAttachmentList" id="attachment-list" class="attachmentslist" tabindex="2" />
+				<div class="upload-form">
+					<roundcube:object name="composeAttachmentForm" mode="hint" />
+				</div>
+				<roundcube:object name="fileDropArea" id="compose-attachments" />
+			</div>
+		</div>
+	</main>
+</div>
+
+<roundcube:object name="composeAttachmentForm" id="uploadform" mode="smart" />
+
+<div id="compose-options-menu" class="popupmenu propform" data-align="right">
+	<roundcube:container name="composeoptions" id="compose-options" />
+	<roundcube:if condition="!in_array('mdn_default', (array)config:dont_override)" />
+	<label class="switch"><roundcube:object name="mdnCheckBox" id="compose-mdn" noform="true" tabindex="2" /> <roundcube:label name="returnreceipt" /></label>
+	<roundcube:endif />
+	<roundcube:if condition="!in_array('dsn_default', (array)config:dont_override)" />
+	<label class="switch"><roundcube:object name="dsnCheckBox" id="compose-dsn" noform="true" tabindex="2" /> <roundcube:label name="dsn" /></label>
+	<roundcube:endif />
+	<roundcube:if condition="!in_array('keep_formatting_default', (array)config:dont_override)" />
+	<label class="switch"><roundcube:object name="keepFormattingCheckBox" id="compose-keep-formatting" noform="true" tabindex="2" /> <roundcube:label name="keepformatting" /></label>
+	<roundcube:endif />
+	<div class="form-group">
+		<label for="compose-priority"><roundcube:label name="priority" /></label>
+		<roundcube:object name="prioritySelector" id="compose-priority" noform="true" tabindex="2" />
+	</div>
+	<roundcube:if condition="!config:no_save_sent_messages" />
+	<div class="form-group">
+		<label for="compose-store-target"><roundcube:label name="savesentmessagein" /></label>
+		<roundcube:object name="storetarget" id="compose-store-target" noform="true" tabindex="2" />
+	</div>
+	<roundcube:endif />
+</div>
+
+<div id="headers-menu" class="popupmenu">
+	<h3 id="aria-label-headersmenu" class="voice"><roundcube:label name="arialabelheadersmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-headersmenu">
+		<li role="menuitem"><a data-show="compose_replyto" href="#" role="button" class="active"><roundcube:label name="replyto" /></a></li>
+		<li role="menuitem"><a data-show="compose_followupto" href="#" role="button" class="active"><roundcube:label name="followupto" /></a></li>
+	</ul>
+</div>
+
+<div id="responses-menu" class="popupmenu">
+	<h3 id="aria-label-responsesmenu" class="voice"><roundcube:label name="arialabelresponsesmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-responsesmenu">
+		<roundcube:object name="responseslist" id="responseslist" tagname="ul" itemclass="active" list-placeholder="noresponsesavailable" />
+		<roundcube:button name="responses" type="link-menuitem" label="editresponses" class="edit responses active" onclick="return rcmail.command('switch-task', 'settings/responses')" />
+	</ul>
+</div>
+
+<div id="attachmentmenu" class="popupmenu">
+	<h3 id="aria-label-attachmentmenu" class="voice"><roundcube:label name="arialabelattachmentmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-attachmentmenu">
+		<roundcube:button command="open-attachment" id="attachmenuopen" type="link-menuitem" label="open" class="extwin disabled" classAct="extwin active" />
+		<roundcube:button command="download-attachment" id="attachmenudownload" type="link-menuitem" label="download" class="download disabled" classAct="download active" />
+		<roundcube:button command="rename-attachment" id="attachmenurename" type="link-menuitem" label="rename" class="edit rename disabled" classAct="edit rename active" />
+		<roundcube:container name="attachmentmenu" id="attachmentoptionsmenu" />
+	</ul>
+</div>
+
+<roundcube:include file="includes/shell-bottom.html" />

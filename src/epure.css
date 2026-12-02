@@ -1,0 +1,24 @@
+/*!
+ * Épuré for Roundcube. Own markup and styles, built with Tailwind CSS v4.
+ * https://github.com/danang-id/roundcube-skin-epure
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../templates";
+@source "../epure.js";
+
+@import "./_icons.css";
+@import "./tokens.css";
+@import "./components.css" layer(components);
+@import "./mail.css" layer(components);
+@import "./message.css" layer(components);
+@import "./login.css" layer(components);
+@import "./mobile.css" layer(components);
+
+/* Mail bodies are authored for the browser defaults. Undo the Tailwind reset inside them so tables,
+   borders, spacing and inline images render as their sender intended. */
+@layer base {
+	#messagebody :where(*), .rcmBody :where(*), body.mail-body :where(*) { all: revert-layer; }
+}

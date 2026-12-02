@@ -1,0 +1,71 @@
+/* Message view (inside the preview iframe, or full page when opened on its own). */
+
+body.task-mail.action-preview, body.task-mail.action-show { background: var(--ep-panel); }
+.msg { max-width: 820px; margin: 0 auto; padding: 28px 36px 40px; display: flex; flex-direction: column; gap: 22px; }
+.msg h2.subject { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; color: var(--ep-text); overflow-wrap: anywhere; }
+.msg h2.subject .extwin { display: none; }
+.msg .header { display: flex; align-items: flex-start; gap: 14px; }
+.msg .header-content { flex: 1; min-width: 0; }
+.msg .contactphoto { display: none; }
+.msg .avatar { width: 44px; height: 44px; font-size: 15px; }
+.msg .header-summary, .msg .header-headers { display: none; }
+.msg .header-content.details-view .header-headers { display: table; }
+.msg .meta-from { font-size: 15px; font-weight: 600; color: var(--ep-text); line-height: 1.4; overflow-wrap: anywhere; }
+.msg .meta-from span { font-weight: 400; color: var(--ep-muted); }
+.msg .meta-sub { font-size: 13px; color: var(--ep-muted); line-height: 1.5; }
+.msg .header-content.details-view .meta-from, .msg .header-content.details-view .meta-sub { display: none; }
+.msg .header-headers { margin-top: 2px; font-size: 13px; color: var(--ep-muted); border-collapse: collapse; }
+.msg .header-headers td { padding: 1px 14px 1px 0; vertical-align: top; text-align: left; }
+.msg .header-headers td.header-title { color: var(--ep-muted); white-space: nowrap; }
+.msg .header-headers a { color: var(--ep-body); }
+.msg .header-headers a.rcmaddcontact { display: none; }
+.msg .header-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 12px; }
+.msg .header-links a { color: var(--ep-muted); cursor: pointer; }
+.msg .header-links a:hover { color: var(--ep-accent-ink); text-decoration: underline; }
+
+.msg #message-content { display: flex; flex-direction: column; gap: 18px; }
+.msg #message-content .leftcol { order: 2; }
+.msg #message-content .rightcol { order: 1; min-width: 0; }
+.msg #messagebody { font-size: 15px; line-height: 1.7; color: var(--ep-body); overflow-wrap: anywhere; }
+.msg #messagebody .rcmBody, .msg #messagebody div.message-part, .msg #messagebody .message-htmlpart { padding: 0; }
+.msg #messagebody a { color: var(--ep-accent); text-decoration: underline; text-underline-offset: 2px; }
+.msg #messagebody pre { white-space: pre-wrap; font-family: inherit; margin: 0; }
+.msg #messagebody blockquote { margin: 8px 0; padding-left: 14px; border-left: 3px solid var(--ep-border); color: var(--ep-muted); }
+.msg #messagebody img { max-width: 100%; height: auto; }
+.msg #messagebody table { max-width: 100%; }
+/* HTML mail is authored for a light canvas, so it keeps one in dark mode */
+html.dark-mode .msg #messagebody .message-htmlpart { background: #fff; color: #18181b; border-radius: 14px; padding: 18px; color-scheme: light; }
+html.dark-mode .msg #messagebody .message-htmlpart a { color: #2563eb; }
+
+/* attachments (message view and compose) */
+.attachmentslist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.attachmentslist li {
+	position: relative; display: flex; align-items: center; gap: 12px; max-width: 100%; min-width: 0;
+	padding: 10px 14px 10px 10px; border: 1px solid var(--ep-border); border-radius: 14px; background: var(--ep-panel);
+}
+.attachmentslist li:hover { background: var(--ep-hover); }
+.attachmentslist li::before {
+	content: attr(data-ext); flex: none; display: flex; align-items: center; justify-content: center;
+	width: 40px; height: 40px; border-radius: 10px; background: var(--ep-avatar); color: var(--ep-body);
+	font-size: 11px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase;
+}
+.attachmentslist li a.filename { display: flex; flex-direction: column; min-width: 0; color: var(--ep-text); }
+.attachmentslist li a.filename .attachment-name { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attachmentslist li a.filename .attachment-size { font-size: 12px; font-weight: 400; color: var(--ep-muted); }
+.attachmentslist li a.delete, .attachmentslist li a.drop { flex: none; display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; margin-left: 4px; border-radius: 8px; color: var(--ep-muted); }
+.attachmentslist li a.delete:hover { background: var(--ep-soft); color: var(--ep-text); }
+.attachmentslist li a.delete::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i-x) center / contain no-repeat; mask: var(--i-x) center / contain no-repeat; }
+.attachmentslist li a.delete .inner, .attachmentslist li a.delete span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.attachmentslist li.uploading, .attachmentslist li .uploading { opacity: .6; }
+
+/* banners from core: remote content blocked, MDN request, encryption etc. */
+#message-objects > div, .boxwarning, .boxinformation, .boxerror, .boxconfirmation {
+	display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 12px 16px;
+	border-radius: 14px; background: var(--ep-soft); color: var(--ep-body); font-size: 14px;
+}
+.boxwarning { background: color-mix(in srgb, #f59e0b 14%, var(--ep-panel)); }
+.boxerror { background: color-mix(in srgb, #ef4444 14%, var(--ep-panel)); }
+#message-objects a { color: var(--ep-accent); font-weight: 600; text-decoration: underline; }
+
+/* fallback "pick a message" screen */
+body.task-mail.action-none.blank, .blank-state { display: grid; place-items: center; min-height: 100vh; color: var(--ep-muted); }

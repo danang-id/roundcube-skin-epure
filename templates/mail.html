@@ -1,0 +1,180 @@
+<roundcube:include file="includes/shell-top.html" />
+
+<h1 class="voice"><roundcube:label name="mail" /></h1>
+
+<div id="app" class="view-list">
+
+	<!-- sidebar: brand, compose, tasks, folders, account -->
+	<nav id="sidebar" role="navigation" aria-labelledby="aria-label-folderlist">
+		<div class="brand">
+			<span class="brand-mark" aria-hidden="true">é</span>
+			<span class="brand-name"><roundcube:object name="productname" /></span>
+		</div>
+		<roundcube:button command="compose" type="link" class="cta compose" label="compose" title="writenewmessage" innerclass="inner" />
+		<roundcube:include file="includes/tasks.html" />
+		<h2 id="aria-label-folderlist" class="voice"><roundcube:label name="arialabelfolderlist" /></h2>
+		<div id="folderlist-content" class="scroller">
+			<roundcube:object name="mailboxlist" id="mailboxlist" class="treelist listing folderlist" folder_filter="mail" unreadwrap="%s" />
+		</div>
+		<roundcube:if condition="env:quota" />
+			<div id="quotadisplay" class="quota"><span class="voice"><roundcube:label name="quota" /></span> <roundcube:object name="quotaDisplay" class="count" display="text" /></div>
+		<roundcube:endif />
+		<roundcube:include file="includes/account.html" />
+	</nav>
+
+	<!-- message list -->
+	<section id="list-pane" class="card" aria-labelledby="list-title">
+		<div id="messagelist-header" class="list-head">
+			<div class="list-title-row">
+				<a class="iconbtn back i-menu js-open-sidebar" href="#sidebar" title="<roundcube:label name='mailboxlist' />"><span class="inner"><roundcube:label name="mailboxlist" /></span></a>
+				<h1 id="list-title"><roundcube:label name="mail" /></h1>
+				<span id="list-count" class="count"></span>
+				<a class="iconbtn i-search js-search-toggle" href="#search" title="<roundcube:label name='search' />"><span class="inner"><roundcube:label name="search" /></span></a>
+				<roundcube:button command="checkmail" type="link" class="iconbtn refresh" label="refresh" title="checkmail" innerclass="inner" />
+				<a class="iconbtn i-sliders" href="#list-options" data-popup="listoptions-menu" title="<roundcube:label name='options' />"><span class="inner"><roundcube:label name="options" /></span></a>
+				<a class="iconbtn i-more" href="#folder-options" data-popup="mailboxoptions-menu" title="<roundcube:label name='folderactions' />"><span class="inner"><roundcube:label name="folderactions" /></span></a>
+			</div>
+			<div class="searchbox" id="searchbox">
+				<roundcube:object name="searchform" id="mailsearchform" label="mailquicksearchbox" buttontitle="findmail" />
+				<a class="iconbtn i-x search-reset" href="#reset" title="<roundcube:label name='resetsearch' />" onclick="return rcmail.command('reset-search', '', this, event)"><span class="inner"><roundcube:label name="resetsearch" /></span></a>
+				<a class="iconbtn i-sliders search-opts" href="#search-options" data-popup="searchmenu" title="<roundcube:label name='searchmod' />" aria-controls="messagelist"><span class="inner"><roundcube:label name="searchmod" /></span></a>
+			</div>
+			<div class="chips" role="group" aria-label="<roundcube:label name='filter' />">
+				<button type="button" class="chip" data-filter="ALL" aria-pressed="true"><roundcube:label name="all" /></button>
+				<button type="button" class="chip" data-filter="UNSEEN" aria-pressed="false"><roundcube:label name="unread" /></button>
+				<button type="button" class="chip" data-filter="FLAGGED" aria-pressed="false"><roundcube:label name="flagged" /></button>
+				<button type="button" class="chip" data-filter="ATTACH" aria-pressed="false"><roundcube:label name="withattachment" /></button>
+			</div>
+		</div>
+		<roundcube:add_label name="showunread" />
+		<roundcube:add_label name="unread" />
+		<div id="messagelist-content" class="scroller" tabindex="-1">
+			<h2 id="aria-label-messagelist" class="voice"><roundcube:label name="arialabelmessagelist" /></h2>
+			<roundcube:object name="messages" id="messagelist" class="listing messagelist" aria-labelledby="aria-label-messagelist" data-list="message_list" data-label-msg="listempty" />
+		</div>
+		<roundcube:include file="includes/list-nav.html" />
+	</section>
+
+	<!-- preview -->
+	<section id="preview-pane" class="card" aria-labelledby="aria-label-toolbar">
+		<h2 id="aria-label-toolbar" class="voice"><roundcube:label name="arialabeltoolbar" /></h2>
+		<div class="pane-head" role="toolbar" aria-labelledby="aria-label-toolbar">
+			<a class="iconbtn i-back js-close-preview" href="#back"><span class="inner"><roundcube:label name="back" /></span></a>
+			<roundcube:include file="includes/mail-toolbar.html" />
+		</div>
+		<h2 id="aria-label-mailpreviewframe" class="voice"><roundcube:label name="arialabelmailpreviewframe" /></h2>
+		<div class="iframe-wrapper">
+			<roundcube:object name="contentframe" id="messagecontframe" aria-labelledby="aria-label-mailpreviewframe" src="env:blankpage" title="arialabelmailpreviewframe" />
+		</div>
+	</section>
+
+	<roundcube:button command="compose" type="link" class="fab compose" label="compose" title="writenewmessage" innerclass="inner" />
+	<roundcube:include file="includes/bottom-nav.html" />
+	<div id="scrim" class="js-close-sidebar"></div>
+</div>
+
+<!-- search options -->
+<div id="searchmenu" class="popupmenu propform" data-align="right" aria-labelledby="aria-label-search-menu" aria-controls="messagelist">
+	<h3 id="aria-label-search-menu" class="voice"><roundcube:label name="searchmod" /></h3>
+	<ul class="proplist">
+		<li><label><input type="checkbox" name="s_mods[]" value="subject" /><roundcube:label name="subject" /></label></li>
+		<li class="with-sublist">
+			<label><input type="checkbox" name="s_mods[]" value="sender" /><roundcube:label name="sender" /></label>
+			<ul class="proplist sub">
+				<li><label><input type="checkbox" name="s_mods[]" value="from" /><roundcube:label name="from" /></label></li>
+				<li><label><input type="checkbox" name="s_mods[]" value="replyto" /><roundcube:label name="replyto" /></label></li>
+				<li><label><input type="checkbox" name="s_mods[]" value="followupto" /><roundcube:label name="followupto" /></label></li>
+			</ul>
+		</li>
+		<li class="with-sublist">
+			<label><input type="checkbox" name="s_mods[]" value="recipient" /><roundcube:label name="recipient" /></label>
+			<ul class="proplist sub">
+				<li><label><input type="checkbox" name="s_mods[]" value="to" /><roundcube:label name="to" /></label></li>
+				<li><label><input type="checkbox" name="s_mods[]" value="cc" /><roundcube:label name="cc" /></label></li>
+				<li><label><input type="checkbox" name="s_mods[]" value="bcc" /><roundcube:label name="bcc" /></label></li>
+			</ul>
+		</li>
+		<li><label><input type="checkbox" name="s_mods[]" value="body" /><roundcube:label name="body" /></label></li>
+		<li><label><input type="checkbox" name="s_mods[]" value="text" /><roundcube:label name="msgtext" /></label></li>
+	</ul>
+	<div class="form-group">
+		<label for="s_scope"><roundcube:label name="searchscope" /></label>
+		<select name="s_scope" id="s_scope">
+			<option value="base"><roundcube:label name="currentfolder" /></option>
+			<option value="sub"><roundcube:label name="subfolders" /></option>
+			<option value="all"><roundcube:label name="allfolders" /></option>
+		</select>
+	</div>
+	<div class="form-group">
+		<label for="s_interval"><roundcube:label name="date" /></label>
+		<roundcube:object name="searchinterval" id="s_interval" />
+	</div>
+	<div class="form-group hidden">
+		<label for="searchfilter"><roundcube:label name="type" /></label>
+		<roundcube:object name="searchfilter" id="searchfilter" noevent="true" />
+	</div>
+	<button type="button" class="btn btn-primary" onclick="return rcmail.command('search')"><roundcube:label name="search" /></button>
+</div>
+
+<!-- list sorting -->
+<div id="listoptions-menu" class="popupmenu propform" data-align="right" role="dialog" aria-labelledby="aria-label-listoptions">
+	<h3 id="aria-label-listoptions" class="voice"><roundcube:label name="arialabelmessagelistoptions" /></h3>
+	<roundcube:if condition="!in_array('message_sort_col', (array)config:dont_override)" />
+	<div class="form-group">
+		<label for="listoptions-sortcol"><roundcube:label name="listsorting" /></label>
+		<select id="listoptions-sortcol" name="sort_col">
+			<option value=""><roundcube:label name="nonesort" /></option>
+			<option value="arrival"><roundcube:label name="arrival" /></option>
+			<option value="date"><roundcube:label name="sentdate" /></option>
+			<option value="subject"><roundcube:label name="subject" /></option>
+			<option value="fromto"><roundcube:label name="fromto" /></option>
+			<option value="from"><roundcube:label name="from" /></option>
+			<option value="to"><roundcube:label name="to" /></option>
+			<option value="cc"><roundcube:label name="cc" /></option>
+			<option value="size"><roundcube:label name="size" /></option>
+		</select>
+	</div>
+	<roundcube:endif />
+	<roundcube:if condition="!in_array('message_sort_order', (array)config:dont_override)" />
+	<div class="form-group">
+		<label for="listoptions-sortord"><roundcube:label name="listorder" /></label>
+		<select id="listoptions-sortord" name="sort_ord">
+			<option value="ASC"><roundcube:label name="asc" /></option>
+			<option value="DESC"><roundcube:label name="desc" /></option>
+		</select>
+	</div>
+	<roundcube:endif />
+	<roundcube:if condition="env:threads" />
+	<div class="form-group">
+		<label for="listoptions-threads"><roundcube:label name="lmode" /></label>
+		<select id="listoptions-threads" name="mode">
+			<option value="list"><roundcube:label name="list" /></option>
+			<option value="threads"><roundcube:label name="threads" /></option>
+		</select>
+	</div>
+	<roundcube:endif />
+	<roundcube:container name="listoptions" id="listoptionsmenu" />
+	<button type="button" class="btn btn-primary js-save-listoptions"><roundcube:label name="save" /></button>
+</div>
+
+<div id="mailboxoptions-menu" class="popupmenu" data-align="right">
+	<h3 id="aria-label-mailboxoptions-menu" class="voice"><roundcube:label name="arialabelmailboxmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-mailboxoptions-menu">
+		<roundcube:button command="mark-all-read" type="link-menuitem" label="markallread" class="read disabled" classAct="read active" />
+		<roundcube:button command="expunge" type="link-menuitem" label="compact" class="expunge disabled" classAct="expunge active" />
+		<roundcube:button command="purge" type="link-menuitem" label="empty" class="purge disabled" classAct="purge active" />
+		<roundcube:button command="select-all" type="link-menuitem" label="all" class="select disabled" classAct="select active" />
+		<roundcube:button command="folders" task="settings" type="link-menuitem" label="managefolders" class="folders disabled" classAct="folders active" />
+		<roundcube:container name="mailboxoptions" id="mailboxoptionsmenu" />
+	</ul>
+</div>
+
+<div id="dragmessage-menu" class="popupmenu">
+	<h3 id="aria-label-dragmessage-menu" class="voice"><roundcube:label name="arialabeldropactionmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-dragmessage-menu">
+		<roundcube:button command="move" type="link-menuitem" onclick="return rcmail.drag_menu_action('move')" label="move" class="move disabled" classAct="move active" />
+		<roundcube:button command="copy" type="link-menuitem" onclick="return rcmail.drag_menu_action('copy')" label="copy" class="copy disabled" classAct="copy active" />
+	</ul>
+</div>
+
+<roundcube:include file="includes/shell-bottom.html" />

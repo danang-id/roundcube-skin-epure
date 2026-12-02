@@ -1,0 +1,190 @@
+/* Base, shell, buttons, menus, forms. */
+
+html { background: var(--ep-page); color: var(--ep-text); }
+body {
+	font-family: var(--font-sans);
+	font-size: 14px;
+	line-height: 1.45;
+	color: var(--ep-text);
+	background: var(--ep-page);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+html.iframe, html.iframe body { background: var(--ep-panel); }
+a { color: inherit; text-decoration: none; }
+a, button, input, select, textarea { outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--ep-accent); }
+::selection { background: color-mix(in srgb, var(--ep-accent) 28%, transparent); }
+.voice, .hidden-label { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hidden { display: none !important; }
+.scroller { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ep-border) transparent; }
+noscript .noscriptwarning { margin: 1rem; padding: 1rem; border-radius: 12px; background: var(--ep-soft); }
+
+/* ----- Icons: every ::before icon is a mask painted with currentColor ----- */
+.ic::before,
+.tb a::before, .popupmenu li a::before, .tasks a::before, .cta::before,
+.iconbtn::before, .pagenav a::before, .chev::before {
+	content: "";
+	flex: none;
+	width: 20px; height: 20px;
+	background: currentColor;
+	-webkit-mask: var(--ico, var(--i-more)) center / contain no-repeat;
+	mask: var(--ico, var(--i-more)) center / contain no-repeat;
+}
+.i-inbox { --ico: var(--i-inbox); } .i-draft { --ico: var(--i-draft); } .i-send { --ico: var(--i-send); }
+.i-junk { --ico: var(--i-junk); } .i-trash { --ico: var(--i-trash); } .i-archive { --ico: var(--i-archive); }
+.i-folder { --ico: var(--i-folder); } .i-compose { --ico: var(--i-compose); } .i-search { --ico: var(--i-search); }
+.i-sliders { --ico: var(--i-sliders); } .i-settings { --ico: var(--i-settings); } .i-more { --ico: var(--i-more); }
+.i-menu { --ico: var(--i-menu); } .i-back { --ico: var(--i-arrow-left); } .i-refresh { --ico: var(--i-refresh); }
+.i-moon { --ico: var(--i-moon); } .i-sun { --ico: var(--i-sun); } .i-logout { --ico: var(--i-logout); } .i-info { --ico: var(--i-info); }
+.i-mail { --ico: var(--i-mail); } .i-contacts { --ico: var(--i-contacts); } .i-x { --ico: var(--i-x); }
+
+/* Roundcube command buttons: icon by command class */
+.reply { --ico: var(--i-reply); } .reply.all { --ico: var(--i-reply-all); } .reply-all { --ico: var(--i-reply-all); }
+.reply.list { --ico: var(--i-users-plus); }
+.forward { --ico: var(--i-forward); } .forward.inline, .forward.attachment { --ico: var(--i-forward); } .forward.bounce { --ico: var(--i-undo); }
+.delete, .trash { --ico: var(--i-trash); } .archive { --ico: var(--i-archive); }
+.markmessage { --ico: var(--i-tag); } .more { --ico: var(--i-more); }
+.print { --ico: var(--i-print); } .download { --ico: var(--i-download); } .source { --ico: var(--i-code); }
+.edit { --ico: var(--i-edit); } .move { --ico: var(--i-move); } .copy { --ico: var(--i-copy); }
+.extwin { --ico: var(--i-external); } .import { --ico: var(--i-upload); }
+.read { --ico: var(--i-mail-open); } .unread { --ico: var(--i-mail); } .flag { --ico: var(--i-flag); } .unflag { --ico: var(--i-flag); }
+.undo { --ico: var(--i-undo); } .expunge { --ico: var(--i-archive); } .purge { --ico: var(--i-trash); } .folders { --ico: var(--i-folder); }
+.prev { --ico: var(--i-chevron-left); } .next { --ico: var(--i-chevron-right); }
+.firstpage { --ico: var(--i-chevrons-left); } .prevpage { --ico: var(--i-chevron-left); }
+.nextpage { --ico: var(--i-chevron-right); } .lastpage { --ico: var(--i-chevrons-right); }
+.select, .selection { --ico: var(--i-check-all); } .threads { --ico: var(--i-sliders); }
+.compose { --ico: var(--i-compose); } .mail { --ico: var(--i-mail); } .contacts { --ico: var(--i-contacts); }
+.settings { --ico: var(--i-settings); } .about { --ico: var(--i-info); } .logout { --ico: var(--i-logout); }
+.refresh { --ico: var(--i-refresh); } .addressbook { --ico: var(--i-contacts); }
+.create { --ico: var(--i-plus); } .search { --ico: var(--i-search); } .export { --ico: var(--i-download); } .import { --ico: var(--i-upload); }
+.attach { --ico: var(--i-clip); } .rename { --ico: var(--i-edit); } .group.rename { --ico: var(--i-edit); } .qrcode { --ico: var(--i-expand); }
+.assigngroup { --ico: var(--i-folder); } .removegroup { --ico: var(--i-x); } .x { --ico: var(--i-x); } .create.labeled { --ico: var(--i-plus); }
+
+/* ----- Buttons ----- */
+.btn, button.mainaction, .formbuttons .button, .formbuttons button, .formbuttons input[type=submit], .formbuttons input[type=button] {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+	height: 40px; padding: 0 18px;
+	border: 1px solid var(--ep-btn-border); border-radius: 12px;
+	background: transparent; color: var(--ep-text);
+	font: inherit; font-weight: 600; cursor: pointer;
+	transition: background-color .12s, border-color .12s;
+}
+.btn:hover, .formbuttons .button:hover, .formbuttons button:hover { background: var(--ep-hover); }
+.btn-primary, button.mainaction, .formbuttons .mainaction, .formbuttons .btn-primary, .formbuttons button.btn-primary {
+	border-color: transparent; background: var(--ep-accent); color: #fff;
+}
+.btn-primary:hover, button.mainaction:hover, .formbuttons .mainaction:hover, .formbuttons .btn-primary:hover { background: color-mix(in srgb, var(--ep-accent) 88%, #000); }
+.disabled, [aria-disabled=true] { opacity: .4; pointer-events: none; }
+
+.iconbtn {
+	display: inline-flex; align-items: center; justify-content: center; flex: none;
+	width: 40px; height: 40px; border-radius: 12px; border: 0;
+	background: transparent; color: var(--ep-nav); cursor: pointer;
+	transition: background-color .12s, color .12s;
+}
+.iconbtn:hover { background: var(--ep-hover); color: var(--ep-text); }
+.iconbtn .inner { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Toolbar built from Roundcube command buttons */
+.tb { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.tb .spacer { flex: 1; }
+.tb a {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+	position: relative; flex: none; min-width: 40px; height: 40px; padding: 0;
+	border-radius: 12px; color: var(--ep-nav); cursor: pointer;
+	transition: background-color .12s, color .12s;
+}
+.tb a:hover { background: var(--ep-hover); color: var(--ep-text); }
+.tb a .inner { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tb a.reply.main, .tb a.labeled {
+	padding: 0 16px 0 14px; border: 1px solid var(--ep-btn-border); color: var(--ep-text); font-weight: 600; margin-right: 6px;
+}
+.tb a.labeled .inner { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 14px; }
+.tb .dropbutton { display: inline-flex; }
+.tb .dropdown { display: none; }
+
+/* ----- Popup menus ----- */
+.popupmenu {
+	display: none; position: absolute; z-index: 1000;
+	min-width: 220px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow: auto;
+	padding: 6px; border: 1px solid var(--ep-border); border-radius: 16px;
+	background: var(--ep-panel); color: var(--ep-body); box-shadow: var(--ep-shadow);
+}
+.popupmenu ul, .popupmenu .menu { list-style: none; margin: 0; padding: 0; }
+.popupmenu li { margin: 0; }
+.popupmenu li a {
+	display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px;
+	border-radius: 10px; color: var(--ep-body); font-size: 14px; cursor: pointer;
+}
+.popupmenu li a:hover, .popupmenu li a:focus-visible { background: var(--ep-hover); color: var(--ep-text); outline: 0; }
+.popupmenu li a.selected, .popupmenu li a.active.selected { background: var(--ep-accent-soft); color: var(--ep-accent-ink); }
+.popupmenu li a .inner { flex: 1; }
+.popupmenu li a.disabled { display: none; }
+.popupmenu h3.voice { margin: 0; }
+.popupmenu.propform { padding: 14px; min-width: 300px; }
+.popupmenu.propform .form-group { display: grid; gap: 6px; margin-bottom: 12px; }
+.popupmenu.propform .form-group > label { font-size: 12px; font-weight: 600; color: var(--ep-muted); text-transform: uppercase; letter-spacing: .04em; }
+.popupmenu .proplist { list-style: none; margin: 0 0 12px; padding: 0; }
+.popupmenu .proplist label { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 4px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--ep-body); cursor: pointer; }
+.popupmenu .proplist label:hover { background: var(--ep-hover); }
+.popupmenu .proplist .proplist { margin: 0 0 0 26px; }
+.popupmenu .btn { width: 100%; }
+
+/* ----- Form controls ----- */
+input[type=text], input[type=search], input[type=email], input[type=password], input[type=url], input[type=number], input[type=tel], textarea, select, .form-control, .custom-select {
+	width: 100%; min-height: 42px; padding: 0 14px;
+	border: 1px solid var(--ep-border); border-radius: 12px;
+	background: var(--ep-panel); color: var(--ep-text); font: inherit;
+	transition: border-color .12s, box-shadow .12s;
+}
+textarea { padding: 10px 14px; }
+select {
+	appearance: none; padding-right: 38px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--ep-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ep-accent) 20%, transparent); outline: 0; }
+input[type=checkbox], input[type=radio] { width: 16px; height: 16px; min-height: 0; accent-color: var(--ep-accent); }
+
+/* ----- Toasts (core message stack) ----- */
+#messagestack {
+	position: fixed; z-index: 2000; left: 50%; bottom: 20px; transform: translateX(-50%);
+	display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 24px);
+	pointer-events: none;
+}
+#messagestack > div {
+	pointer-events: auto; display: flex; align-items: center; gap: 10px;
+	padding: 12px 18px; border-radius: 14px;
+	background: var(--ep-text); color: var(--ep-panel);
+	font-size: 14px; font-weight: 500; box-shadow: var(--ep-shadow);
+}
+#messagestack > div.error, #messagestack > div.warning { background: #b42318; color: #fff; }
+#messagestack > div.confirmation { background: color-mix(in srgb, var(--ep-text) 92%, #16a34a); }
+#messagestack a { text-decoration: underline; }
+
+/* jQuery UI dialogs created by core (rcmail.simple_dialog etc.) */
+.ui-widget-overlay { background: rgb(0 0 0 / .4); }
+.ui-dialog {
+	padding: 0; border: 1px solid var(--ep-border); border-radius: 18px; overflow: hidden;
+	background: var(--ep-panel); color: var(--ep-body); box-shadow: var(--ep-shadow);
+}
+.ui-dialog .ui-dialog-titlebar { display: flex; align-items: center; padding: 16px 20px; border: 0; background: transparent; }
+.ui-dialog .ui-dialog-title { font-size: 16px; font-weight: 650; color: var(--ep-text); }
+.ui-dialog .ui-dialog-titlebar-close { position: static; margin-left: auto; width: 32px; height: 32px; border: 0; background: transparent; color: var(--ep-nav); }
+.ui-dialog .ui-dialog-content { padding: 4px 20px 16px; }
+.ui-dialog .ui-dialog-buttonpane { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px 16px; border: 0; }
+.ui-dialog .ui-dialog-buttonset button { height: 40px; padding: 0 18px; border: 1px solid var(--ep-btn-border); border-radius: 12px; background: transparent; color: var(--ep-text); font: inherit; font-weight: 600; cursor: pointer; }
+.ui-dialog .ui-dialog-buttonset button.mainaction, .ui-dialog .ui-dialog-buttonset button:first-child { background: var(--ep-accent); border-color: transparent; color: #fff; }
+
+/* ----- Pager ----- */
+.pagenav { display: flex; align-items: center; gap: 2px; padding: 8px 12px; border-top: 1px solid var(--ep-line); color: var(--ep-muted); font-size: 12px; }
+.pagenav a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; color: var(--ep-nav); }
+.pagenav a:hover { background: var(--ep-hover); }
+.pagenav a .inner { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pagenav a::before { width: 18px; height: 18px; }
+.pagenav .pagenav-text { flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pagenav input { display: none; }
+
+/* keep list focus quiet; keyboard users still get a ring */
+#messagelist td:focus, #messagelist tr:focus, #messagelist a:focus { outline: 0; }

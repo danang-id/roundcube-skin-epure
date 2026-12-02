@@ -1,0 +1,27 @@
+# Local test bench: Roundcube with this skin + a throwaway IMAP/SMTP server (GreenMail).
+#   docker compose -f dev/compose.yaml up
+# Then open http://localhost:8080 and log in as dan@example.test with any password.
+# GreenMail creates the mailbox on first login. Compose a message to yourself to get mail in the inbox.
+# Edit dev/config/epure.inc.php to try another accent, then: docker compose -f dev/compose.yaml restart roundcube
+services:
+  greenmail:
+    image: greenmail/standalone:2.1.3
+    environment:
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.all
+        -Dgreenmail.hostname=0.0.0.0
+        -Dgreenmail.auth.disabled
+  roundcube:
+    image: roundcube/roundcubemail:1.7.1-apache
+    depends_on: [greenmail]
+    ports: ["8080:80"]
+    environment:
+      ROUNDCUBEMAIL_DB_TYPE: sqlite
+      ROUNDCUBEMAIL_DEFAULT_HOST: greenmail
+      ROUNDCUBEMAIL_DEFAULT_PORT: "3143"
+      ROUNDCUBEMAIL_SMTP_SERVER: greenmail
+      ROUNDCUBEMAIL_SMTP_PORT: "3025"
+      ROUNDCUBEMAIL_SKIN: epure
+    volumes:
+      - ../:/var/www/html/skins/epure:ro
+      - ./config:/var/roundcube/config

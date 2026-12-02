@@ -1,0 +1,15 @@
+<nav id="sidebar" role="navigation">
+	<div class="brand">
+		<span class="brand-mark" aria-hidden="true">é</span>
+		<span class="brand-name"><roundcube:object name="productname" /></span>
+	</div>
+	<roundcube:button command="compose" type="link" class="cta compose" label="compose" title="writenewmessage" innerclass="inner" />
+	<roundcube:include file="includes/tasks.html" />
+	<div id="sidebar-extra" class="scroller grow">
+		<roundcube:if condition="template:name == 'addressbook'" />
+			<roundcube:object name="addressbooks" id="directorylist" class="treelist listing" summary="ariasummaryaddressbookslist" />
+			<roundcube:object name="groups" id="directorylist-groups" class="treelist listing" hidden />
+		<roundcube:endif />
+	</div>
+	<roundcube:include file="includes/account.html" />
+</nav>

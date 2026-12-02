@@ -1,0 +1,81 @@
+<roundcube:include file="includes/shell-top.html" />
+<roundcube:add_label name="details" />
+<roundcube:add_label name="summary" />
+<roundcube:add_label name="reply" />
+
+<roundcube:object name="mailboxlist" folder_filter="mail" type="js" />
+
+<h1 class="voice"><roundcube:label name="arialabelmailpreviewframe" /></h1>
+
+<roundcube:if condition="!env:framed" />
+<div id="app" class="view-message">
+	<main class="card msg-card" style="flex:1">
+		<div class="pane-head" role="toolbar">
+			<roundcube:button command="list" type="link" class="iconbtn i-back" label="back" title="backtolist" innerclass="inner" />
+			<roundcube:include file="includes/mail-toolbar.html" />
+		</div>
+		<div class="msg-scroll scroller">
+<roundcube:endif />
+
+<div class="msg" role="main">
+	<div id="message-header">
+		<h2 class="subject">
+			<span class="voice"><roundcube:label name="subject" />: </span>
+			<roundcube:object name="messageHeaders" valueOf="subject" />
+		</h2>
+		<div class="header">
+			<roundcube:object name="contactphoto" class="contactphoto" placeholder="/images/contactpic.svg" bg-color="transparent" />
+			<div class="header-content">
+				<roundcube:object name="messageSummary" class="header-summary" addicon="virtual" />
+				<roundcube:object name="messageHeaders" class="header-headers" addicon="virtual" exclude="subject" max="10" />
+				<div class="header-links">
+					<a href="#all-headers" class="headers-all" onclick="return EPURE.headers()"><roundcube:label name="headers" /></a>
+					<roundcube:if condition="env:optional_format=='text'" />
+						<roundcube:button command="change-format" prop="text" type="link" class="plain" innerClass="inner" title="changeformattext" label="plaintoggle" />
+					<roundcube:elseif condition="env:optional_format=='html'" />
+						<roundcube:button command="change-format" prop="html" type="link" class="html" innerClass="inner" title="changeformathtml" label="htmltoggle" />
+					<roundcube:endif />
+					<roundcube:container name="headerlinks" id="header-links" />
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="message-content">
+		<div class="leftcol" role="region" aria-labelledby="aria-label-messageattachments">
+			<h2 id="aria-label-messageattachments" class="voice"><roundcube:label name="attachments" /></h2>
+			<roundcube:object name="messageAttachments" id="attachment-list" class="attachmentslist" />
+		</div>
+		<div class="rightcol" role="region" aria-labelledby="aria-label-messagebody">
+			<h2 id="aria-label-messagebody" class="voice"><roundcube:label name="arialabelmessagebody" /></h2>
+			<roundcube:object name="messageObjects" id="message-objects" />
+			<roundcube:object name="messageBody" id="messagebody" headertableclass="headers-table" />
+		</div>
+	</div>
+</div>
+
+<roundcube:if condition="!env:framed" />
+		</div>
+	</main>
+</div>
+<roundcube:endif />
+
+<!-- attachment and address popups -->
+<div id="attachmentmenu" class="popupmenu">
+	<h3 id="aria-label-attachmentmenu" class="voice"><roundcube:label name="arialabelattachmentmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-attachmentmenu">
+		<roundcube:button command="open-attachment" type="link-menuitem" id="attachmenuopen" label="open" class="extwin disabled" classAct="extwin active" />
+		<roundcube:button command="download-attachment" type="link-menuitem" id="attachmenudownload" label="download" class="download disabled" classAct="download active" />
+		<roundcube:container name="attachmentmenu" id="attachmentmenu" />
+	</ul>
+</div>
+
+<div id="mailto-menu" class="popupmenu">
+	<h3 id="aria-label-mailtomenu" class="voice"><roundcube:label name="arialabelmailtomenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-mailtomenu">
+		<roundcube:button name="addtoaddressbook" type="link-menuitem" label="addtoaddressbook" class="addressbook" classAct="addressbook active" />
+		<roundcube:button name="composeto" type="link-menuitem" label="composeto" class="compose" classAct="compose active" />
+		<roundcube:container name="mailtomenu" id="mailto-menu" />
+	</ul>
+</div>
+
+<roundcube:include file="includes/shell-bottom.html" />

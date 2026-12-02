@@ -1,0 +1,34 @@
+<roundcube:add_label name="back" />
+<roundcube:add_label name="errortitle" />
+<roundcube:add_label name="options" />
+<roundcube:add_label name="select" />
+<roundcube:add_label name="close" />
+<roundcube:add_label name="browse" />
+<roundcube:add_label name="choosefile" />
+<roundcube:add_label name="choosefiles" />
+<roundcube:add_label name="darkmode" />
+<roundcube:add_label name="lightmode" />
+<roundcube:object name="doctype" value="html5" />
+<roundcube:if condition="!env:framed || env:extwin" />
+<html lang="en">
+<roundcube:else />
+<html lang="en" class="iframe">
+<roundcube:endif />
+<head>
+	<roundcube:object name="meta" />
+	<roundcube:object name="links" />
+	<link rel="stylesheet" href="/styles/epure.css">
+	<script>
+	try {
+		if (document.cookie.indexOf('colorMode=dark') > -1
+			|| (document.cookie.indexOf('colorMode=light') === -1 && window.matchMedia('(prefers-color-scheme: dark)').matches)
+		) {
+			document.documentElement.className += ' dark-mode';
+		}
+	} catch (e) { }
+	</script>
+	<roundcube:if condition="config:epure_accent" />
+		<style>:root{--ep-accent:<roundcube:exp expression="config:epure_accent" />}</style>
+	<roundcube:endif />
+</head>
+<body class="task-<roundcube:exp expression="env:error_task ?: env:task ?: 'error'"> action-<roundcube:exp expression="asciiwords(env:action, true, '-') ?: 'none'">">

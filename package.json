@@ -2,12 +2,16 @@
 	"name": "roundcube-skin-epure",
 	"private": true,
 	"type": "module",
+	"packageManager": "pnpm@10.28.0",
+	"engines": {
+		"node": ">=18"
+	},
 	"scripts": {
 		"build": "node scripts/build.mjs",
 		"check": "node scripts/build.mjs --check"
 	},
 	"devDependencies": {
-		"less": "^4.2.0",
-		"less-plugin-clean-css": "^1.6.0"
+		"@tailwindcss/cli": "^4.3.5",
+		"tailwindcss": "^4.3.5"
 	}
 }
